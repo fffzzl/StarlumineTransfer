@@ -1,0 +1,17 @@
+# 仅主入口使用。首次启动从 config.yml 的 outbound 迁移，之后以本文件为准。
+# 复制一个条目即可新增节点。节点 ID 必须与远端 node.target 完全一致。
+# 权限检查在主代理执行，目标玩家也需权限。别名用逗号分隔。
+# check-ms 为 0 时不探测，100–5000 时执行 TCP 可达性检查（不保证认证成功）。
+# backend 留空表示使用远端默认服，否则必须是远端 backends.yml 中的名称。
+servers:
+  @id@:
+    enabled: true
+    maintenance: false
+    display: '<aqua>@id@</aqua>'
+    host: '@host@'
+    port: @port@
+    permission: '@permission@'
+    aliases: ''
+    cooldown: 5
+    check-ms: 0
+    backend: ''

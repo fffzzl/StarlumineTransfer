@@ -1,0 +1,13 @@
+# 主入口专用，按优先级从高到低匹配，命中一条后停止。
+# 仅普通握手首次进入业务服后触发，Transfer 回程、/server 切服不触发。
+# FIRST_JOIN 指本插件安装后首次记录到该 UUID 进入主入口业务服。
+# 权限条件留空表示忽略，目的地自己的权限始终生效。修改后执行 /stransfer reload。
+enabled: false
+rules:
+  example:
+    trigger: JOIN
+    priority: 10
+    destination: '@id@'
+    delay-seconds: 2
+    require: 'group.vip'
+    exclude: 'starluminetransfer.route.bypass'

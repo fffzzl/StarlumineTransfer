@@ -1,0 +1,54 @@
+# StarlumineTransfer | 配置版本 1
+# 编码 UTF-8。用空格缩进，不要用 Tab。首次升级会读取旧 node.properties，
+# 生成本文件后只读 YAML，原文件留作备份。修改前请备份本文件。
+config-version: 1
+
+# ── 节点身份和路由 ── 修改本节后重启代理
+# source 主入口，需要 LimboAPI + LimboAuth。receiver 接收端，不安装登录插件。
+# 两端 issuer、target、key-id 必须完全一致。名称建议只用小写字母、数字和短横线。
+# target 同时用于去程命令、签名受众和接收端动态注册的后端名。
+# 私钥 private.der 仅保存在 source，receiver 只放 trusted.der 和 used.db。
+# 不要复制生产私钥到测试服。不要删除 used.db，数据库缺失会停止接收。
+node:
+  role: '@role@'
+  issuer: '@issuer@'
+  target: '@target@'
+  key-id: '@kid@'
+
+# source 使用。这里填写玩家客户端能直接连接的远端 Velocity 地址。
+# host 不含协议和端口。127.0.0.1 仅适合与服务器同机的测试客户端。
+outbound:
+  host: '@host@'
+  port: @port@
+
+# receiver 使用。仅注册 127.0.0.1 上的 Leaf。velocity.toml 需要
+# accepts-transfers = true、空的 [servers] 和 try = []。
+# 使用 Modern Forwarding，并确保 Leaf 只允许本机代理访问。
+inbound:
+  backend-port: @backend@
+  # 登录阶段等待 Cookie 的秒数，允许 1–10。固定票据有效期 60 秒。
+  cookie-timeout-seconds: 3
+
+# receiver 使用。开启后 /stransfer main 将玩家送回主入口，主入口也需
+# accepts-transfers = true。回程由主入口正常认证，不签发任何免登录凭证。
+return:
+  enabled: @return@
+  host: '@returnHost@'
+  port: @returnPort@
+
+# ── 下列项目支持 /stransfer reload 在本代理热重载 ──
+# 文件为 lang/<名称>.yml。内置 zh_CN 与 en_US，也可复制并命名为 ja_JP 等。
+# 自定义文件缺少的提示使用内置中文。格式错误会保留上次成功加载的配置。
+language: zh_CN
+
+# 玩家只需拥有当前方向的一个权限。在发起转移的 Velocity 上配置权限组。
+# 变量 {target} 在主入口替换成 node.target，在接收端替换成 main。
+# 默认拒绝未授权玩家。示例（分别在主入口、接收端控制台执行）
+# lpv group default permission set starluminetransfer.target.east true
+# lpv group default permission set starluminetransfer.target.main true
+# 管理权限独立检查。控制台始终可执行 status 和 reload。
+# 授权仅允许使用命令，不能代替认证、UUID 校验或签名验证。
+permissions:
+  transfer: 'starluminetransfer.target.{target}'
+  status: 'starluminetransfer.admin.status'
+  reload: 'starluminetransfer.admin.reload'

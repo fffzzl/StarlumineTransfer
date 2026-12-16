@@ -1,0 +1,1 @@
+{"id":"starluminetransfer","name":"StarlumineTransfer","version":"0.3.0-dev","main":"star.Transfer","dependencies":[{"id":"luckperms","optional":true},{"id":"limboauth","optional":true},{"id":"limboapi","optional":true}]}
